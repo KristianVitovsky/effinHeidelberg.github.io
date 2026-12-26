@@ -38,6 +38,12 @@ h1 b:first-of-type { color: var(--blue); } h1 b:last-of-type { color: var(--pink
 .lead strong { display: block; }
 .lead .btn { display: flex; align-items: center; justify-content: center; min-height: 3em; padding-block: 0; }
 
+/* Film strip */
+.strip { background: #000; padding: 0 5px; }
+.holes { height: 30px; background: repeating-linear-gradient(90deg, transparent 0 13px, #f4f4f4 13px 29px, transparent 29px 42px); background-size: 42px 14px; background-repeat: repeat-x; background-position: center; }
+.frames { display: grid; grid-template-columns: repeat(6, 1fr); gap: 5px; }
+.frames img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 5px; }
+
 /* Facts */
 .facts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 30px 40px; }
 .facts dt { color: var(--soft); font-size: 16px; }
@@ -79,10 +85,12 @@ footer.band { padding-block: 36px; }
 @media (max-width: 860px) {
   .lead { grid-template-columns: 1fr 1fr; }
   .lead .btn { justify-self: start; }
+  .frames { grid-template-columns: repeat(3, 1fr); }
   .facts { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 640px) {
   .lead, .idea, .two { grid-template-columns: 1fr; }
+  .frames { grid-template-columns: 1fr 1fr; }
   .two > div:first-child > * { margin-left: 0; }
   .prog li { grid-template-columns: 1fr; }
 }
